@@ -12580,6 +12580,284 @@ window.JSCDelivery = (function(){
   return { isDeliveryShop, openCheckout, openTracker, watch };
 })();
 
+</script><!-- =========================================================
+     JAIDEV SMART CONNECT — GITHUB PATCH (PASTE RIGHT BEFORE </body>)
+     ========================================================= -->
+<script>
+(() => {
+  "use strict";
+
+  const EXACT_ITEM_PHOTOS = {
+    "idli": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=640&q=80#manual",
+    "idli (2 pcs)": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=640&q=80#manual",
+    "rava idli": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=640&q=80#manual",
+    "masala dosa": "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=640&q=80#manual",
+    "chocolate truffle cake": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=640&q=80#manual",
+    "red velvet cake": "https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=640&q=80#manual",
+    "hair spa & trim": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=640&q=80#manual",
+    "silk salwar suit": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=640&q=80#manual"
+  };
+
+  function getCategoryCtaConfig(categoryRaw, businessNameRaw, menuPkg) {
+    const hay = `${categoryRaw || ""} ${businessNameRaw || ""}`.toLowerCase();
+    const pkg = String(menuPkg || "all_in_one").toLowerCase();
+    const pkgSub = pkg === "preview"
+      ? "View Collection"
+      : (pkg === "menu_order" ? "Select & Order" : "View • Order • Pay");
+
+    if (/cake|baker|dessert|brownie|pastry/.test(hay)) {
+      return {
+        title: "Cakes & Treats",
+        subHtml: pkgSub,
+        iconSvg: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><rect x="12" y="30" width="40" height="22" rx="5"/><path d="M12 38c6 0 6 4 12 4s6-4 12-4 6 4 12 4"/><path d="M32 14v16"/><circle cx="32" cy="11" r="3" fill="currentColor"/></svg>`
+      };
+    }
+    if (/salon|spa|beauty|parlour|parlor|hair|barber|bridal/.test(hay)) {
+      return {
+        title: "Offers & Services",
+        subHtml: pkg === "preview" ? "View Salon Offers" : pkgSub,
+        iconSvg: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><circle cx="20" cy="46" r="7"/><circle cx="44" cy="46" r="7"/><path d="M25 41L46 14M39 41L18 14"/></svg>`
+      };
+    }
+    if (/cut veg|vegetable|grocery|supermarket|produce|farm/.test(hay)) {
+      return {
+        title: "Fresh Cuts & Items",
+        subHtml: pkg === "preview" ? "Today's Fresh List" : pkgSub,
+        iconSvg: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 28h40l-4 22H16l-4-22Z"/><path d="M20 28l8-14M44 28l-8-14"/></svg>`
+      };
+    }
+    if (/travel|tour|holiday|trip|cab|taxi|flight/.test(hay)) {
+      return {
+        title: "Packages & Trips",
+        subHtml: pkg === "preview" ? "Explore Tour Plans" : pkgSub,
+        iconSvg: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><circle cx="32" cy="32" r="20"/><path d="M12 32h40M32 12c6 6 6 34 0 40M32 12c-6 6-6 34 0 40"/></svg>`
+      };
+    }
+    if (/mobile|phone|electronic|gadget|laptop|accessor/.test(hay)) {
+      return {
+        title: "Gadgets & Offers",
+        subHtml: pkg === "preview" ? "Browse Models" : pkgSub,
+        iconSvg: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><rect x="19" y="10" width="26" height="44" rx="5"/><line x1="29" y1="48" x2="35" y2="48"/></svg>`
+      };
+    }
+    if (/gym|fitness|yoga|workout|zumba/.test(hay)) {
+      return {
+        title: "Plans & Membership",
+        subHtml: pkg === "preview" ? "View Fitness Plans" : pkgSub,
+        iconSvg: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><path d="M10 24v16M16 20v24M48 20v24M54 24v16M16 32h32"/></svg>`
+      };
+    }
+    if (/dress|cloth|boutique|saree|fashion|wear|tailor/.test(hay)) {
+      return {
+        title: "Catalog & Styles",
+        subHtml: pkg === "preview" ? "View Collections" : pkgSub,
+        iconSvg: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><path d="M32 14a5 5 0 0 1 5 5c0 3-2 5-5 7l-18 11v13h36V37L32 26"/></svg>`
+      };
+    }
+    return null;
+  }
+
+  const CATEGORY_5_SAMPLES = {
+    homemade_cakes: [
+      { name: "Classic Chocolate Truffle Cake (500g)", price: 450, diet: "Veg", photo: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=640&q=80" },
+      { name: "Red Velvet Cream Cake (500g)", price: 520, diet: "Veg", photo: "https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=640&q=80" },
+      { name: "Fudgy Walnut Brownie Box (4 pcs)", price: 280, diet: "Veg", photo: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=640&q=80" },
+      { name: "Pineapple Fresh Cream Cake (500g)", price: 420, diet: "Veg", photo: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=640&q=80" },
+      { name: "Assorted Cupcakes Pack (6 pcs)", price: 360, diet: "Veg", photo: "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=640&q=80" }
+    ],
+    salon_beauty: [
+      { name: "Festive Glow Facial + D-Tan Offer", price: 999, diet: "Veg", photo: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=640&q=80" },
+      { name: "Hair Spa + Blow Dry Combo Offer", price: 799, diet: "Veg", photo: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=640&q=80" },
+      { name: "Precision Haircut & Styling", price: 299, diet: "Veg", photo: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=640&q=80" },
+      { name: "Full Arms & Legs Waxing Offer", price: 699, diet: "Veg", photo: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=640&q=80" },
+      { name: "Manicure & Pedicure Spa Combo", price: 899, diet: "Veg", photo: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=640&q=80" }
+    ],
+    ready_cut_veg: [
+      { name: "Sambar Cut Veg Mix (500g)", price: 45, diet: "Veg", photo: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=640&q=80" },
+      { name: "Cleaned Curry Leaves, Coriander & Mint (250g)", price: 30, diet: "Veg", photo: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=640&q=80" },
+      { name: "Diced Carrot, Beans & Capsicum (500g)", price: 55, diet: "Veg", photo: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=640&q=80" },
+      { name: "Peeled Baby Onions & Garlic Pack (500g)", price: 65, diet: "Veg", photo: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=640&q=80" },
+      { name: "Poriyal Ready-Cut Veg Pack (500g)", price: 50, diet: "Veg", photo: "https://images.unsplash.com/photo-1597362925123-77861d3fbac7?auto=format&fit=crop&w=640&q=80" }
+    ],
+    boutique_clothing: [
+      { name: "Embroidered Silk Salwar Suit", price: 1499, diet: "Veg", photo: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=640&q=80" },
+      { name: "Designer Cotton Kurti Set", price: 899, diet: "Veg", photo: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=640&q=80" },
+      { name: "Festive Banarasi Saree", price: 2499, diet: "Veg", photo: "https://images.unsplash.com/photo-1610189014023-2c7b1e7b0e8b?auto=format&fit=crop&w=640&q=80" },
+      { name: "Printed Anarkali Dress", price: 1299, diet: "Veg", photo: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=640&q=80" },
+      { name: "Handloom Dupatta & Stole", price: 499, diet: "Veg", photo: "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=640&q=80" }
+    ],
+    travel_tourism: [
+      { name: "Ooty & Kodaikanal 3N/4D Package", price: 8999, diet: "Veg", photo: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=640&q=80" },
+      { name: "Temple Tour Heritage Package", price: 4999, diet: "Veg", photo: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=640&q=80" },
+      { name: "Airport & Outstation Cab Booking", price: 1499, diet: "Veg", photo: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=640&q=80" },
+      { name: "Goa Beach Getaway 2N/3D", price: 6999, diet: "Veg", photo: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=640&q=80" },
+      { name: "Family Weekend Hill Station Trip", price: 5999, diet: "Veg", photo: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=640&q=80" }
+    ],
+    mobile_store: [
+      { name: "5G Smartphone Exchange Offer", price: 12999, diet: "Veg", photo: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=640&q=80" },
+      { name: "20000mAh Fast Power Bank", price: 1199, diet: "Veg", photo: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=640&q=80" },
+      { name: "Wireless ANC Earbuds", price: 1499, diet: "Veg", photo: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=640&q=80" },
+      { name: "9H Tempered Glass & Shockproof Case", price: 299, diet: "Veg", photo: "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=640&q=80" },
+      { name: "Fast PD Wall Charger & Braided Cable", price: 599, diet: "Veg", photo: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=640&q=80" }
+    ],
+    gym_fitness: [
+      { name: "Monthly Gym Membership", price: 1200, diet: "Veg", photo: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=640&q=80" },
+      { name: "Quarterly Fitness + Cardio Plan", price: 3000, diet: "Veg", photo: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=640&q=80" },
+      { name: "Morning Yoga & Mobility Batch", price: 999, diet: "Veg", photo: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=640&q=80" },
+      { name: "Personal Strength Training (12 Sessions)", price: 4500, diet: "Veg", photo: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=640&q=80" },
+      { name: "Annual All-Access Pass", price: 8999, diet: "Veg", photo: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=640&q=80" }
+    ]
+  };
+
+  function splitItemPhotos(photoUrl) {
+    if (!photoUrl) return [];
+    return String(photoUrl).split("||").map(s => s.trim()).filter(Boolean);
+  }
+
+  function enhanceItemPopupWithGallery() {
+    const modal = document.getElementById("dishDetailModal");
+    const card = document.getElementById("dishDetailCardContent");
+    if (!modal || !card) return;
+
+    const obs = new MutationObserver(() => {
+      if (modal.classList.contains("hidden")) return;
+      const heroWrap = card.querySelector(".dish-detail-hero-wrap");
+      const img = heroWrap && heroWrap.querySelector("img");
+      if (!heroWrap || !img) return;
+
+      const rawSrc = img.dataset.multiPhotos || img.getAttribute("src") || "";
+      const list = rawSrc.includes("||") ? splitItemPhotos(rawSrc) : [img.getAttribute("src")].filter(Boolean);
+      if (list.length <= 1 || card.querySelector(".jsc-multi-thumbs")) return;
+
+      const thumbRow = document.createElement("div");
+      thumbRow.className = "jsc-multi-thumbs";
+      thumbRow.style.cssText = "display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px";
+      list.forEach((u, idx) => {
+        const t = document.createElement("img");
+        t.src = u;
+        t.style.cssText = `width:52px;height:52px;object-fit:cover;border-radius:8px;border:2px solid ${idx === 0 ? "#16a34a" : "#cbd5e1"};cursor:pointer;flex-shrink:0`;
+        t.onclick = (ev) => {
+          ev.stopPropagation();
+          img.src = u;
+          thumbRow.querySelectorAll("img").forEach((el, i) => {
+            el.style.borderColor = i === idx ? "#16a34a" : "#cbd5e1";
+          });
+        };
+        thumbRow.appendChild(t);
+      });
+      heroWrap.insertAdjacentElement("afterend", thumbRow);
+    });
+
+    obs.observe(modal, { attributes: true, attributeFilter: ["class"], childList: true, subtree: true });
+  }
+
+  function applyCustomerEnhancements() {
+    if (!document.body.classList.contains("customer-mode")) return;
+
+    document.querySelectorAll("img").forEach(im => {
+      const alt = (im.getAttribute("alt") || "").toLowerCase().trim();
+      if (EXACT_ITEM_PHOTOS[alt] && !im.dataset.exactApplied) {
+        im.dataset.exactApplied = "1";
+        im.src = EXACT_ITEM_PHOTOS[alt];
+      }
+    });
+
+    const toggleBtn = document.getElementById("toggleMenuBtn");
+    const titleEl = document.getElementById("ctaMenuTitle");
+    const subEl = document.getElementById("ctaMenuSub");
+    const badgeEl = document.getElementById("ctaChefBadge");
+    const bizTitle = (document.getElementById("custHeroTitle")?.textContent || "") + " " + (document.getElementById("custHeroTagline")?.textContent || "");
+    const cfg = getCategoryCtaConfig(bizTitle, bizTitle, "");
+    if (toggleBtn && cfg && titleEl && subEl && badgeEl) {
+      titleEl.textContent = cfg.title;
+      subEl.textContent = cfg.subHtml;
+      badgeEl.innerHTML = cfg.iconSvg;
+    }
+  }
+
+  function enhanceAdminAndOwnerTools() {
+    const sampleSelect = document.getElementById("adminSampleMenuTemplateSelect");
+    const loadBtn = document.getElementById("adminLoadRestaurantSampleBtn");
+    const menuCustSel = document.getElementById("menuCustomer");
+
+    if (sampleSelect && loadBtn && menuCustSel && !loadBtn.dataset.multiSampleHooked) {
+      loadBtn.dataset.multiSampleHooked = "1";
+      Object.entries(CATEGORY_5_SAMPLES).forEach(([val, arr]) => {
+        if (![...sampleSelect.options].some(o => o.value === val)) {
+          const opt = document.createElement("option");
+          opt.value = val;
+          opt.textContent = `5 Samples: ${val.replace(/_/g, " ").toUpperCase()} (${arr.length} items)`;
+          sampleSelect.appendChild(opt);
+        }
+      });
+
+      const originalHandler = loadBtn.onclick;
+      loadBtn.onclick = async (e) => {
+        const chosen = sampleSelect.value;
+        const custId = menuCustSel.value;
+        const sbClient = window.sb;
+        if (CATEGORY_5_SAMPLES[chosen] && custId && sbClient) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          const catLabel = chosen.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+          const { data: catRow } = await sbClient
+            .from("menu_categories")
+            .insert({ customer_id: custId, name: catLabel, position: 1, active: true })
+            .select()
+            .single();
+          if (catRow && catRow.id) {
+            const rows = CATEGORY_5_SAMPLES[chosen].map((s, idx) => ({
+              customer_id: custId,
+              category_id: catRow.id,
+              name: s.name,
+              price: s.price,
+              photo_url: s.photo,
+              available: true,
+              position: idx + 1
+            }));
+            await sbClient.from("menu_items").insert(rows);
+            if (typeof toast === "function") toast(`Added 5 sample items under "${catLabel}"`);
+            menuCustSel.dispatchEvent(new Event("change"));
+          }
+          return;
+        }
+        if (typeof originalHandler === "function") originalHandler(e);
+      };
+    }
+
+    ["adminItemPhotoUrl", "ownerItemPhotoUrl"].forEach(id => {
+      const inp = document.getElementById(id);
+      if (inp && !inp.dataset.multiHint) {
+        inp.dataset.multiHint = "1";
+        inp.placeholder = "Paste 1 or multiple photo URLs separated by || (e.g. url1 || url2)";
+      }
+    });
+
+    const custList = document.getElementById("customerList");
+    if (custList && !custList.dataset.pkgToggleHooked) {
+      custList.dataset.pkgToggleHooked = "1";
+      custList.addEventListener("click", async (ev) => {
+        const btn = ev.target.closest("[data-toggle-pkg-id]");
+        if (!btn || !window.sb) return;
+        const id = btn.dataset.togglePkgId;
+        const nextPkg = btn.dataset.nextPkg || "none";
+        await window.sb.from("customers").update({ menu_package: nextPkg }).eq("id", id);
+        if (typeof toast === "function") toast(`Package set to: ${nextPkg}`);
+        if (typeof loadCustomers === "function") loadCustomers();
+      });
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    enhanceItemPopupWithGallery();
+    applyCustomerEnhancements();
+    enhanceAdminAndOwnerTools();
+    setInterval(() => {
+      applyCustomerEnhancements();
+      enhanceAdminAndOwnerTools();
+    }, 1500);
+  });
+})();
 </script>
 </body>
 </html>
