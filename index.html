@@ -13000,6 +13000,102 @@ window.JSCDelivery = (function(){
   });
 })();
 </script>
+<!-- =========================================================
+     MOBILE SHOP MENU OVERLAP FIX + 6 EDITABLE SAMPLE ITEMS
+     ========================================================= -->
+<script>
+(() => {
+  "use strict";
 
+  const MOBILE_SHOP_6_SAMPLES = [
+    { name: "5G Smartphone Exchange Offer", price: 12999, photo: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=640&q=80#manual" },
+    { name: "20000mAh Fast Power Bank", price: 1199, photo: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=640&q=80#manual" },
+    { name: "Wireless ANC Earbuds", price: 1499, photo: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=640&q=80#manual" },
+    { name: "9H Tempered Glass & Shockproof Case", price: 299, photo: "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=640&q=80#manual" },
+    { name: "Fast PD Wall Charger & Braided Cable", price: 599, photo: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=640&q=80#manual" },
+    { name: "Smartwatch & Bluetooth Neckband Combo", price: 1899, photo: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=640&q=80#manual" }
+  ];
+
+  function isMobileShopContext() {
+    const heroText = `${document.getElementById("custHeroTitle")?.textContent || ""} ${document.getElementById("custHeroTagline")?.textContent || ""}`;
+    const adminText = `${document.getElementById("cName")?.value || ""} ${document.getElementById("cCategory")?.value || ""} ${document.getElementById("cCategorySelect")?.value || ""}`;
+    return /mobile|phone|smartphone|accessor|gadget|electronics|repair/i.test(`${heroText} ${adminText}`);
+  }
+
+  function fixMobileShopMenuOverlap() {
+    if (!document.body.classList.contains("customer-mode")) return;
+    if (!isMobileShopContext()) return;
+
+    const toggleBtn = document.getElementById("toggleMenuBtn");
+    const menuWrap = document.getElementById("menuWrapperBlock");
+    const card = document.getElementById("publicCard");
+    const fab = document.getElementById("floatingMenuFab");
+
+    if (card) {
+      card.style.paddingBottom = "calc(128px + env(safe-area-inset-bottom, 0px))";
+    }
+    if (menuWrap) {
+      menuWrap.style.marginTop = "6px";
+      menuWrap.style.marginBottom = "18px";
+    }
+    if (toggleBtn) {
+      toggleBtn.style.position = "relative";
+      toggleBtn.style.zIndex = "5";
+      toggleBtn.style.marginTop = "4px";
+      toggleBtn.style.marginBottom = "14px";
+      toggleBtn.style.minHeight = "64px";
+      const titleEl = document.getElementById("ctaMenuTitle");
+      if (titleEl) {
+        titleEl.style.fontSize = "20px";
+        titleEl.style.whiteSpace = "nowrap";
+        titleEl.style.overflow = "hidden";
+        titleEl.style.textOverflow = "ellipsis";
+      }
+    }
+    if (fab && !fab.classList.contains("hidden")) {
+      fab.style.bottom = "calc(96px + env(safe-area-inset-bottom, 0px))";
+    }
+  }
+
+  async function seedSixMobileShopItemsIfEmpty() {
+    const custSel = document.getElementById("menuCustomer");
+    const sbClient = window.sb;
+    if (!custSel || !custSel.value || !sbClient || !isMobileShopContext()) return;
+    const cid = custSel.value;
+
+    const { data: existingItems } = await sbClient
+      .from("menu_items")
+      .select("id")
+      .eq("customer_id", cid)
+      .limit(1);
+    if (existingItems && existingItems.length > 0) return;
+
+    const { data: catRow } = await sbClient
+      .from("menu_categories")
+      .insert({ customer_id: cid, name: "Mobiles & Accessories", position: 1, active: true })
+      .select("id")
+      .single();
+    if (!catRow || !catRow.id) return;
+
+    const rows = MOBILE_SHOP_6_SAMPLES.map((it, idx) => ({
+      customer_id: cid,
+      category_id: catRow.id,
+      name: it.name,
+      price: it.price,
+      photo_url: it.photo,
+      available: true,
+      position: idx + 1
+    }));
+    await sbClient.from("menu_items").insert(rows);
+    custSel.dispatchEvent(new Event("change"));
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    fixMobileShopMenuOverlap();
+    setTimeout(seedSixMobileShopItemsIfEmpty, 800);
+    setInterval(fixMobileShopMenuOverlap, 1000);
+  });
+})();
+</script>
 </body>
 </html>
